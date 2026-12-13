@@ -19,10 +19,20 @@ This affects other shared-mode audio on the selected device too, not just Solois
 ## Features
 
 - Original ten-band EQ, preamp, response curve and look-ahead limiter.
-- Factory presets and import of personal presets from an existing Spotifast installation.
+- Original factory presets and automatic loading of your saved personal Spotifast EQ presets at startup — no need to recreate them manually.
 - Stereo balance and mono controls; settings persist when the controller is closed.
 - System-wide shared-mode audio on compatible configured stereo playback devices.
 - Windows x64 installer with configuration backups and uninstall support.
+
+## Your presets come with you
+
+Already spent time perfecting your EQ in Spotifast? No need to start over. SpotifastEQ-Windows automatically loads your saved personal EQ presets from your existing local Spotifast settings when the standalone app launches. Your preset names, ten-band gain values and preamp settings are retained.
+
+- Select your saved presets under **My Spotifast presets**.
+- Use **Refresh Spotifast presets** to reload any newly saved or updated presets.
+- Use **Copy current Spotifast EQ** to import your current EQ settings, even if you have not saved them as a named preset.
+
+The importer reads the existing local configuration without modifying it. Presets are loaded automatically at startup; changes made while the standalone app is open can be picked up using the refresh button.
 
 ## Installation
 
