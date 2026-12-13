@@ -3,12 +3,14 @@
 /installer/payload/
 /installer/Output/
 /installer/payload-hash.iss
+backup-*/
 *.exe
 *.dll
 *.pdb
 *.log
 *.bak
-backup-*/
-settings.json
 .env
 .env.*
+settings.json
+.vscode/
+.idea/

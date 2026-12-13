@@ -2,27 +2,34 @@
 
 **The original Spotifast equalizer engine, beyond Spotify.**
 
-An unofficial Rust-based stereo system-wide equalizer for Windows, using the original [Spotifast](https://github.com/crmne/spotifast) DSP algorithms and presets through a VST bridge hosted by [Equalizer APO](https://sourceforge.net/projects/equalizerapo/).
+An unofficial Rust-based stereo, system-wide equalizer for Windows. The standalone graphical controller uses the original [Spotifast](https://github.com/crmne/spotifast) DSP algorithms and presets, with a VST2 bridge hosted by [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). No Spotify account is required to use the standalone EQ.
 
 ## Features
 
-- Ten-band equalizer, preamp, response curve and look-ahead limiter.
-- Factory presets and personal preset import from Spotifast.
-- Stereo balance, mono controls and persistent machine-wide settings.
-- Windows x64 setup with configuration backup and uninstall support.
+- Original ten-band EQ, preamp, response curve and look-ahead limiter.
+- Factory presets and import of personal presets from an existing Spotifast installation.
+- Stereo balance and mono controls; settings persist when the controller is closed.
+- System-wide shared-mode audio on compatible configured stereo playback devices.
+- Windows x64 installer with configuration backups and uninstall support.
 
-## Development status
+## Installation
 
-Version 0.3 is an experimental preview. The development PC passed 18 core tests, two preset importer tests and one host compatibility regression test across development stages. Audible EQ changes were confirmed after the VST host-pointer compatibility fix. The Windows installer compiled successfully; clean install and uninstall remain untested on a separate machine. The installer is unsigned.
+1. Install [Equalizer APO x64](https://sourceforge.net/projects/equalizerapo/files/) and select only the desired stereo playback devices. Restart if required.
+2. Download `SpotifastEQ_Setup_0.3_x64.exe` and its SHA-256 file from the repository's Releases page when available.
+3. Verify the SHA-256 with `Get-FileHash -Algorithm SHA256 .\SpotifastEQ_Setup_0.3_x64.exe`. Run the installer only if it matches.
+4. Accept the configuration changes, restart Windows, and launch Spotifast EQ normally (not as administrator). Test at low volume.
+5. Select a preset or adjust preamp while playing audio. Disable the original Spotifast EQ when using the standalone EQ to avoid double processing.
 
-**Source and installer upload pending.** This repository is currently being prepared for release.
+## Status and limitations
 
-## Requirements
+Version 0.3 is experimental. On the development PC, 18 core tests, two importer tests, and one host compatibility regression test passed; audible EQ changes were reported after fixing the VST host-owned pointer collision. The installer compiled successfully, but clean installation and uninstallation on a separate machine are not yet verified. The executable is unsigned. Equalizer APO is required and is not bundled. Some exclusive/raw/offload streams bypass APO; stereo is the supported use case, and sample rates below 44.1 kHz are bypassed. Settings are machine-wide. The original limiter adds look-ahead latency, and changing settings may cause glitches. This is not a custom native Windows APO. In case of audio problems, remove the Spotifast VST filter from APO and restore the backed-up config. Do not use in critical audio systems.
 
-Windows x64, Equalizer APO configured for compatible stereo playback devices. Exclusive/raw/offload audio may bypass processing; sample rates below 44.1 kHz are bypassed. Disable the original Spotifast EQ to avoid double equalization. Test at low volume.
+## Build from source
 
-## Credits
+See [BUILDING.md](BUILDING.md). The pinned upstream DSP and the corrected VST wrapper are retained in the source tree. The build does not modify Windows audio settings.
 
-Original DSP and presets: Carmine Paolino, [crmne/spotifast](https://github.com/crmne/spotifast), pinned commit `f2c2d40a2a9b91ccfce9f9a0b11937ed7f1cee17`. The original MIT license notice must accompany the source and distributed binaries. The bridge uses a modified RustAudio `vst` 0.4.0 crate. See [LICENSE-REVIEW.md](LICENSE-REVIEW.md) for pending licensing checks.
+## Credits and licensing
 
-Independent, unofficial project; not affiliated with Spotify, Spotifast or Equalizer APO.
+Original DSP and presets: **Carmine Paolino**, [crmne/spotifast](https://github.com/crmne/spotifast), upstream commit `f2c2d40a2a9b91ccfce9f9a0b11937ed7f1cee17`. The original MIT notice is preserved in `LICENSE-Spotifast.txt` and `upstream/LICENSE`. The wrapper uses the patched RustAudio `vst` 0.4.0 crate; its license and available dependency notices are retained. See [LICENSE-REVIEW.md](LICENSE-REVIEW.md) for remaining distribution checks.
+
+This is an independent, unofficial project. It is not endorsed by or affiliated with Spotify, Spotifast, Equalizer APO or their maintainers. Product names identify their respective projects.

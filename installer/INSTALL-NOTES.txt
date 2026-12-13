@@ -1,0 +1,15 @@
+SPOTIFAST EQ 0.3 / WINDOWS x64
+Unofficial system-wide stereo equalizer.
+
+Before installing:
+- Install official Equalizer APO x64 at its default location first, if not already present.
+- In its Device Selector select ONLY intended stereo playback devices (not microphones, hands-free or surround). Restart if requested.
+- Stop audio playback, close Spotifast EQ and the APO editor. Approve UAC using your own Windows account.
+
+Setup installs the tested GUI and versioned V0.3 DSP binary. It preserves existing settings and other APO filters. It checks for conflicting Spotifast references, backs up config.txt if it changes, and adds or updates only the Spotifast VST line. If a nonstandard or duplicate configuration is found, setup stops for manual review. It does not install or select APO devices for you.
+
+Restart Windows after setup. Start at low listening volume. Disable the original Spotifast EQ when testing its standalone counterpart. For a true bypass, disable the VST in Equalizer APO.
+
+Uninstall from Windows Installed apps. The uninstaller removes the V0.3 filter reference and its registered files but leaves Equalizer APO and ProgramData settings alone. It may request a restart if the DLL is loaded. Legacy files from the manual install may remain. Configuration backups use .bak extensions in the APO config folder.
+
+Experimental unsigned installer; Windows 10/11 x64, stereo only, initially use 44.1/48 kHz. Some exclusive or hardware-bypassed streams may not be affected. Not a replacement for a signed native audio driver. No system tray or auto-start added in this packaging release.

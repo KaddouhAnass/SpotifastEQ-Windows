@@ -1,0 +1,1 @@
+﻿Spotifast original DSP: see LICENSE-Spotifast.txt and REVISION.txt. Cached dependency notices are supplied where available. Review all dependency licenses before redistributing. Unofficial project; not affiliated with Spotify or Spotifast.

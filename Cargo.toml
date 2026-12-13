@@ -1,0 +1,9 @@
+[workspace]
+members = ["core", "app", "plugin"]
+resolver = "2"
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[patch.crates-io]
+vst = { path = "vendor/vst-apo-fixed" }
