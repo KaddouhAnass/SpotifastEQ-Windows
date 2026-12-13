@@ -8,6 +8,8 @@ An unofficial Rust-based stereo, system-wide equalizer for Windows. The standalo
 
 This project was created primarily for Spotifast users who prefer Spotify Soloist playback but lose access to Spotifast's audible equalizer on Windows.
 
+The motivation comes from personal listening experience. After trying numerous equalizers and being dissatisfied with their bass reproduction, I found Spotifast's original EQ to deliver a smoother, more enjoyable listening experience, particularly with bass-heavy music. Rather than substitute another EQ, I wanted to retain the original DSP and its look-ahead limiter while using Soloist. This is a subjective listening preference, not a claim of measured superiority over other equalizers.
+
 Soloist handles playback separately from Spotifast. According to the [upstream playback documentation](https://github.com/crmne/spotifast/blob/main/docs/_reference/what-spotify-allows.md) and [release notes](https://github.com/crmne/spotifast/releases), native audible EQ is unavailable with Windows Soloist playback.
 
 SpotifastEQ-Windows provides an independent workaround: it runs Spotifast's original EQ and limiter through Equalizer APO at the Windows playback-device level. The goal is to keep Soloist enabled while regaining familiar EQ controls and personal presets, without modifying Spotifast or Soloist.
