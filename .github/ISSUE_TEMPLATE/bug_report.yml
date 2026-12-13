@@ -1,0 +1,64 @@
+name: Bug report
+description: Report an audio, preset, installation or compatibility problem.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve SpotifastEQ-Windows! Please test at a low volume and remove the VST filter from Equalizer APO if playback becomes unstable. Do not share credentials or complete Spotifast configuration files.
+  - type: input
+    id: version
+    attributes:
+      label: SpotifastEQ-Windows version
+      placeholder: v0.3.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows, Spotifast and Equalizer APO versions
+      placeholder: Windows 11, Spotifast version, Equalizer APO version
+    validations:
+      required: true
+  - type: input
+    id: audio
+    attributes:
+      label: Audio device and format
+      placeholder: Headphones or speakers, Bluetooth or wired, sample rate, stereo
+  - type: dropdown
+    id: soloist
+    attributes:
+      label: Is Soloist enabled?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the actual and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove personal information, tokens, account details and private paths before sharing.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for duplicates.
+          required: true
+        - label: I removed sensitive information from this report.
+          required: true
