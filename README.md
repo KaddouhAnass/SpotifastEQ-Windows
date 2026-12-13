@@ -4,6 +4,12 @@
 
 An unofficial Rust-based stereo, system-wide equalizer for Windows. The standalone graphical controller uses the original [Spotifast](https://github.com/crmne/spotifast) DSP algorithms and presets, with a VST2 bridge hosted by [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). No Spotify account is required to use the standalone EQ.
 
+## Screenshot
+
+![Spotifast EQ Windows controller showing the frequency response, ten-band EQ and three automatically imported presets](docs/SpotifastEQ-screenshot.png)
+
+*Actual V0.3 Windows controller with three saved Spotifast presets loaded.*
+
 ## Why this project exists
 
 This project was created primarily for Spotifast users who prefer Spotify Soloist playback but lose access to Spotifast's audible equalizer on Windows.
