@@ -38,7 +38,7 @@ Source: "Configure.ps1"; Flags: dontcopy
 Source: "Configure.ps1"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{autoprograms}\Spotifast EQ"; Filename: "{app}\SpotifastEQ.exe"; WorkingDir: "{app}"
-Name: "{userdesktop}\Spotifast EQ"; Filename: "{app}\SpotifastEQ.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{commondesktop}\Spotifast EQ"; Filename: "{app}\SpotifastEQ.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 [Code]
@@ -74,7 +74,7 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then begin
-    if not RunConfig(ExpandConstant('{app}\Configure.ps1'), 'Install') then
+    if not RunConfig(ExpandConstant('{tmp}\Configure.ps1'), 'Install') then
       RaiseException('Spotifast EQ files were copied, but activation failed. Check APO configuration and rerun setup.');
   end;
 end;
