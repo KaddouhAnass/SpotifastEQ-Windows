@@ -1,0 +1,14 @@
+/target/
+/dist/
+/installer/payload/
+/installer/Output/
+/installer/payload-hash.iss
+*.exe
+*.dll
+*.pdb
+*.log
+*.bak
+backup-*/
+settings.json
+.env
+.env.*
