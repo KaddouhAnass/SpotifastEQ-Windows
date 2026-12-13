@@ -52,6 +52,17 @@ The importer reads the existing local configuration without modifying it. Preset
 
 Version 0.3 is experimental. On the development PC, 18 core tests, two importer tests, and one host compatibility regression test passed; audible EQ changes were reported after fixing the VST host-owned pointer collision. The installer compiled successfully, but clean installation and uninstallation on a separate machine are not yet verified. The executable is unsigned. Equalizer APO is required and is not bundled. Some exclusive/raw/offload streams bypass APO; stereo is the supported use case, and sample rates below 44.1 kHz are bypassed. Settings are machine-wide. The original limiter adds look-ahead latency, and changing settings may cause glitches. This is not a custom native Windows APO. In case of audio problems, remove the Spotifast VST filter from APO and restore the backed-up config. Do not use in critical audio systems.
 
+## Community feedback and contributions
+
+This is an early preview built to solve a real listening problem. Your feedback is welcome, particularly if you use Soloist, different headphones or speakers, or another Windows configuration.
+
+- [Report a bug](https://github.com/KaddouhAnass/SpotifastEQ-Windows/issues/new?template=bug_report.yml)
+- [Suggest a feature](https://github.com/KaddouhAnass/SpotifastEQ-Windows/issues/new?template=feature_request.yml)
+- [Browse existing issues](https://github.com/KaddouhAnass/SpotifastEQ-Windows/issues)
+- [Contribute a fix](CONTRIBUTING.md)
+
+Please include reproducible steps and relevant audio-device details. Pull requests are welcome; preserve the original DSP and attribution. Never share credentials or unredacted personal configuration files.
+
 ## Build from source
 
 See [BUILDING.md](BUILDING.md). The pinned upstream DSP and the corrected VST wrapper are retained in the source tree. The build does not modify Windows audio settings.
