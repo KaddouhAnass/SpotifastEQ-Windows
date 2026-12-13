@@ -1,8 +1,18 @@
 # Spotifast EQ for Windows
 
-**The original Spotifast equalizer engine, beyond Spotify.**
+**Keep your Spotifast equalizer when using Spotify Soloist on Windows.**
 
 An unofficial Rust-based stereo, system-wide equalizer for Windows. The standalone graphical controller uses the original [Spotifast](https://github.com/crmne/spotifast) DSP algorithms and presets, with a VST2 bridge hosted by [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). No Spotify account is required to use the standalone EQ.
+
+## Why this project exists
+
+This project was created primarily for Spotifast users who prefer Spotify Soloist playback but lose access to Spotifast's audible equalizer on Windows.
+
+Soloist handles playback separately from Spotifast. According to the [upstream playback documentation](https://github.com/crmne/spotifast/blob/main/docs/_reference/what-spotify-allows.md) and [release notes](https://github.com/crmne/spotifast/releases), native audible EQ is unavailable with Windows Soloist playback.
+
+SpotifastEQ-Windows provides an independent workaround: it runs Spotifast's original EQ and limiter through Equalizer APO at the Windows playback-device level. The goal is to keep Soloist enabled while regaining familiar EQ controls and personal presets, without modifying Spotifast or Soloist.
+
+This affects other shared-mode audio on the selected device too, not just Soloist. It requires compatible Windows audio routing; exclusive/raw/offload playback may bypass APO. Audible EQ changes have been confirmed on the development PC, but compatibility with every Soloist configuration is not guaranteed.
 
 ## Features
 
@@ -18,7 +28,7 @@ An unofficial Rust-based stereo, system-wide equalizer for Windows. The standalo
 2. Download `SpotifastEQ_Setup_0.3_x64.exe` and its SHA-256 file from the repository's Releases page when available.
 3. Verify the SHA-256 with `Get-FileHash -Algorithm SHA256 .\SpotifastEQ_Setup_0.3_x64.exe`. Run the installer only if it matches.
 4. Accept the configuration changes, restart Windows, and launch Spotifast EQ normally (not as administrator). Test at low volume.
-5. Select a preset or adjust preamp while playing audio. Disable the original Spotifast EQ when using the standalone EQ to avoid double processing.
+5. Keep Soloist enabled in Spotifast and select a preset or adjust preamp in the standalone EQ while playing music. If using a playback mode that supports the original Spotifast EQ, disable that EQ to avoid double processing.
 
 ## Status and limitations
 
