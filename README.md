@@ -42,6 +42,8 @@ The importer reads the existing local configuration without modifying it. Preset
 
 ## Installation
 
+> **Security notice:** v0.3.0 is an unsigned experimental preview. Installer hardening and dependency review are in progress. Until the updated installer has passed validation, avoid installing it on production or sensitive systems. See [SECURITY.md](SECURITY.md).
+
 1. Install [Equalizer APO x64](https://sourceforge.net/projects/equalizerapo/files/) and select only the desired stereo playback devices. Restart if required.
 2. Download `SpotifastEQ_Setup_0.3_x64.exe` and its SHA-256 file from the repository's Releases page when available.
 3. Verify the SHA-256 with `Get-FileHash -Algorithm SHA256 .\SpotifastEQ_Setup_0.3_x64.exe`. Run the installer only if it matches.
