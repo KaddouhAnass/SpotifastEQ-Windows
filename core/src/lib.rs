@@ -39,19 +39,57 @@ pub fn read_settings() -> io::Result<Settings> {
     serde_json::from_slice::<Settings>(&data).map(Settings::clean).map_err(io::Error::other)
 }
 pub fn write_settings(s: Settings) -> io::Result<()> {
-    let p = config_path();
+    write_settings_at(&config_path(), s)
+}
+fn write_settings_at(p: &std::path::Path, s: Settings) -> io::Result<()> {
     let parent = p.parent().ok_or_else(|| io::Error::other("Invalid config path"))?;
-    fs::create_dir_all(parent)?;
-    let tmp = parent.join(format!("settings-{}.tmp", std::process::id()));
+    use std::io::Write;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    // Setup creates the directory; the controller never runs elevated.
+    let metadata = fs::symlink_metadata(parent)?;
+    if !metadata.is_dir() || metadata.file_type().is_symlink() {
+        return Err(io::Error::other("Invalid settings directory"));
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if metadata.file_attributes() & 0x400 != 0 {
+            return Err(io::Error::other("Reparse-point settings directory refused"));
+        }
+    }
     let data = serde_json::to_vec_pretty(&s.clean()).map_err(io::Error::other)?;
-    fs::write(&tmp,data)?;
-    let result = fs::rename(&tmp,&p);
-    if result.is_err() { let _ = fs::remove_file(&tmp); }
-    result
+    for _ in 0..128 {
+        let id = NEXT.fetch_add(1, Ordering::Relaxed);
+        let tmp = parent.join(format!("settings-{}-{id}.tmp", std::process::id()));
+        let mut file = match fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(file) => file,
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e),
+        };
+        let result = file.write_all(&data).and_then(|_| file.sync_all());
+        drop(file);
+        let result = result.and_then(|_| fs::rename(&tmp,p));
+        if result.is_err() { let _ = fs::remove_file(&tmp); }
+        return result;
+    }
+    Err(io::Error::new(io::ErrorKind::AlreadyExists,"Could not allocate settings temporary file"))
 }
 #[cfg(test)]
 mod integration_tests {
     use super::*;
+    #[test] fn settings_save_roundtrip() {
+        let dir = std::env::temp_dir().join(format!("spotifast-test-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        fs::create_dir(&dir).unwrap();
+        let p = dir.join("settings.json");
+        let s = Settings { on: true, preamp_db: -3., ..Settings::default() };
+        write_settings_at(&p,s).unwrap();
+        let s2 = Settings { preamp_db: -6., ..s };
+        write_settings_at(&p,s2).unwrap();
+        assert_eq!(serde_json::from_slice::<Settings>(&fs::read(&p).unwrap()).unwrap(),s2);
+        assert_eq!(fs::read_dir(&dir).unwrap().count(),1);
+        fs::remove_dir_all(dir).unwrap();
+    }
     #[test] fn settings_validation() { let s=Settings{preamp_db:100.,balance:-50.,bands_db:[f32::NAN;10],..Settings::default()}.clean();assert_eq!(s.preamp_db,12.);assert_eq!(s.balance,-1.);assert_eq!(s.bands_db,[0.;10]); }
     #[test] fn original_engine_and_limiter_stereo() {
         let shared=eq::shared(); *shared.lock().unwrap()=Settings{on:true,bands_db:[6.;10],..Settings::default()}.upstream();
